@@ -11,6 +11,8 @@ export interface ServiceItem {
   summary: string;
   icon: string;
   image: string;
+  /** Independent wide hero image for this service's detail page. */
+  bannerImage?: string;
   features: string[];
   subcategories: { name: string; description: string }[];
   technicalSpecs: Record<string, string>;
@@ -329,6 +331,7 @@ export async function createService(service: Omit<ServiceItem, 'id'> & { id?: st
     summary: typeof service.summary === 'string' ? service.summary.trim() : '',
     icon: typeof service.icon === 'string' ? service.icon.trim() : 'Maximize',
     image: typeof service.image === 'string' ? service.image.trim() : '',
+    bannerImage: typeof service.bannerImage === 'string' ? service.bannerImage.trim() : '',
     features: Array.isArray(service.features) ? service.features.map(f => String(f).trim()).filter(Boolean) : [],
     subcategories: Array.isArray(service.subcategories) ? service.subcategories : [],
     technicalSpecs: service.technicalSpecs && typeof service.technicalSpecs === 'object' && !Array.isArray(service.technicalSpecs) ? service.technicalSpecs : {},
@@ -389,6 +392,9 @@ export async function updateService(id: string, updates: Partial<ServiceItem>): 
   }
   if (safeUpdates.summary !== undefined) {
     safeUpdates.summary = typeof safeUpdates.summary === 'string' ? safeUpdates.summary.trim() : '';
+  }
+  if (safeUpdates.bannerImage !== undefined) {
+    safeUpdates.bannerImage = typeof safeUpdates.bannerImage === 'string' ? safeUpdates.bannerImage.trim() : '';
   }
   if (safeUpdates.features !== undefined) {
     safeUpdates.features = Array.isArray(safeUpdates.features)

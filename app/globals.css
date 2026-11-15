@@ -227,9 +227,7 @@ body.video-modal-open .floating-contact-btn {
   font-family: var(--font-vazir), 'Vazirmatn', Tahoma, Arial, sans-serif;
 }
 
-.article-prose [style*="font-family"] {
-  font-family: inherit !important;
-}
+/* Preserve the inline font choices created by the article editor. */
 
 .article-prose font[face*="Vazirmatn"],
 .article-prose [style*="Vazirmatn"],
@@ -276,3 +274,28 @@ body.video-modal-open .floating-contact-btn {
   transform: scale(1.015);
   box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.6), 0 8px 16px -6px rgba(171, 0, 23, 0.3);
 }
+
+
+/* Article body has editor-authored HTML. Tailwind preflight resets headings and
+   lists; without these rules the published content loses visual hierarchy. */
+.article-prose h1 { font-size: 2rem; font-weight: 800; line-height: 1.4; margin: 1.5em 0 .7em; }
+.article-prose h2 { font-size: 1.65rem; font-weight: 750; line-height: 1.5; margin: 1.4em 0 .65em; }
+.article-prose h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.5; margin: 1.3em 0 .6em; }
+.article-prose p { margin: .75em 0 1.25em; }
+.article-prose b, .article-prose strong { font-weight: 700; }
+.article-prose i, .article-prose em { font-style: italic; }
+.article-prose u { text-decoration: underline; }
+.article-prose s, .article-prose strike, .article-prose del { text-decoration: line-through; }
+.article-prose ul { list-style: disc; padding-inline-start: 1.75em; margin: 1em 0; }
+.article-prose ol { list-style: decimal; padding-inline-start: 1.75em; margin: 1em 0; }
+.article-prose blockquote { border-inline-start: 4px solid #ab0017; padding-inline-start: 1.2em; margin: 1.5em 0; color: #b9b9b9; }
+.article-prose a { color: #e74a59; text-decoration: underline; }
+/* execCommand(fontSize) serializes legacy font size attributes. Explicit CSS
+   makes the editor size controls consistent with the published article. */
+.article-prose font[size="1"] { font-size: 10px; }
+.article-prose font[size="2"] { font-size: 13px; }
+.article-prose font[size="3"] { font-size: 16px; }
+.article-prose font[size="4"] { font-size: 18px; }
+.article-prose font[size="5"] { font-size: 24px; }
+.article-prose font[size="6"] { font-size: 32px; }
+.article-prose font[size="7"] { font-size: 48px; }

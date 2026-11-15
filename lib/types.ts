@@ -6,6 +6,8 @@ export interface ServiceItem {
   summary?: string;
   icon?: string;
   image?: string;
+  /** Independent wide hero image for this service's detail page. */
+  bannerImage?: string;
   features?: string[];
   subcategories?: { name: string; description: string }[];
   technicalSpecs?: Record<string, string>;

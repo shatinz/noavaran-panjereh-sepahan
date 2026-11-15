@@ -33,6 +33,7 @@ export default function AdminServicesPage() {
     summary: '',
     icon: 'Maximize',
     image: '',
+    bannerImage: '',
     featuresText: '',
     subcategories: [] as { name: string; description: string }[],
     technicalSpecs: [] as { key: string; value: string }[],
@@ -77,6 +78,7 @@ export default function AdminServicesPage() {
       summary: '',
       icon: 'Maximize',
       image: '',
+      bannerImage: '',
       featuresText: '',
       subcategories: [],
       technicalSpecs: [],
@@ -100,6 +102,7 @@ export default function AdminServicesPage() {
       summary: s.summary || '',
       icon: s.icon || 'Maximize',
       image: s.image || '',
+      bannerImage: s.bannerImage || '',
       featuresText: Array.isArray(s.features) ? s.features.join('\n') : '',
       subcategories: subcatsList,
       technicalSpecs: specsList,
@@ -239,6 +242,7 @@ export default function AdminServicesPage() {
       summary: form.summary.trim(),
       icon: form.icon,
       image: form.image.trim(),
+      bannerImage: form.bannerImage.trim(),
       features,
       subcategories: subcategoriesList,
       technicalSpecs: technicalSpecsRecord,
@@ -535,6 +539,15 @@ export default function AdminServicesPage() {
                 />
               </div>
 
+              <div>
+                <ImageUploadField
+                  label="بنر صفحه اختصاصی خدمت"
+                  value={form.bannerImage}
+                  onChange={(url) => setForm({ ...form, bannerImage: url })}
+                  hint="ابعاد موردنیاز بنر: ۱۹۲۰ × ۷۲۰ پیکسل (نسبت ۸:۳). تصویر در موبایل از کناره‌ها برش می‌خورد؛ متن و سوژه اصلی را در مرکز نگه دارید. این بنر مستقل از تصویر کاور است."
+                  aspectRatioClass="aspect-[8/3]"
+                />
+              </div>
               <div>
                 <label className="text-titanium-300 block mb-1 font-medium">خلاصه توضیحات فنی (Summary):</label>
                 <textarea

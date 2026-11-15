@@ -1,6 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { getServiceBySlug, getServices, getSettings } from '@/lib/db';
+import { getServiceBySlug, getSettings } from '@/lib/db';
 import { getLocalMediaFallback } from '@/lib/media';
 import { ServiceDetailClient } from './ServiceDetailClient';
 
@@ -10,10 +10,13 @@ interface Props {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://noavaranpanjereh.com';
 
+// Service banners and content are updated at runtime via the admin API.
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params }: Props) {
   const service = await getServiceBySlug(params.slug);
   if (!service) return { title: 'Not Found' };
-  const imgSrc = getLocalMediaFallback(service.slug, 'service');
+  const imgSrc = service.bannerImage || getLocalMediaFallback(service.slug, 'service');
   const fullImgUrl = imgSrc.startsWith('http') ? imgSrc : `${siteUrl}${imgSrc}`;
 
   return {
@@ -37,17 +40,12 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export async function generateStaticParams() {
-  const services = await getServices();
-  return services.map((s) => ({ slug: s.slug }));
-}
-
 export default async function ServiceDetailPage({ params }: Props) {
   const settings = await getSettings();
   const service = await getServiceBySlug(params.slug);
   if (!service) notFound();
 
-  const imgSrc = getLocalMediaFallback(service.slug, 'service');
+  const imgSrc = service.bannerImage || getLocalMediaFallback(service.slug, 'service');
   const fullImgUrl = imgSrc.startsWith('http') ? imgSrc : `${siteUrl}${imgSrc}`;
 
   const breadcrumbsLd = {

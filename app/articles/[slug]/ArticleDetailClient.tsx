@@ -103,6 +103,11 @@ export function ArticleDetailClient({ article, settings, imgSrc, galleryImages =
             <h1 className="text-3xl md:text-5xl font-black text-white font-vazir leading-tight">
               {locArt.title}
             </h1>
+            {locArt.excerpt?.trim() && (
+              <p className="max-w-3xl mx-auto text-base md:text-xl text-steel-300 font-vazir leading-relaxed whitespace-pre-wrap">
+                {locArt.excerpt}
+              </p>
+            )}
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-steel-400 font-vazir pt-4">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-signal-500" />
