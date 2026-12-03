@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { relayGa4PageView } from '@/lib/ga4-page-view';
 import {
   classifySource,
   detectDevice,
@@ -67,7 +68,9 @@ export async function POST(request: Request) {
       source: newSession ? classifySource(body.referrer, ownHost) : undefined,
     });
 
-    return NextResponse.json({ ok: true });
+    const response = NextResponse.json({ ok: true });
+    if (body.type === 'pageview') await relayGa4PageView(request, response, pagePath);
+    return response;
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

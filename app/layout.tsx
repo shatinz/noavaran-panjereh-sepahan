@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { ga4PageViewRelayEnabled } from '@/lib/ga4-page-view';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import { LanguageProvider } from '@/lib/i18n/context';
 import { getSettings } from '@/lib/db';
@@ -324,7 +325,7 @@ export default async function RootLayout({
           پرش به محتوای اصلی
         </a>
         <LanguageProvider>
-          <GoogleAnalytics />
+          {!ga4PageViewRelayEnabled() && <GoogleAnalytics />}
           <AnalyticsTracker />
           <Header phone={settingsData.factoryPhones?.[0] || settingsData.phone} />
           <main id="main-content" className="flex-grow">
