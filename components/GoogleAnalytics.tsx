@@ -1,19 +1,19 @@
 'use client';
 
-import React, { useEffect, Suspense } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Script from 'next/script';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { GA_TRACKING_ID, trackPageView } from '@/lib/analytics';
 
 function GoogleAnalyticsTracker() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
-    if (!GA_TRACKING_ID) return;
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-    trackPageView(url);
-  }, [pathname, searchParams]);
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    trackPageView(pathname);
+  }, [pathname]);
 
   return null;
 }
@@ -39,14 +39,12 @@ export function GoogleAnalytics() {
             gtag('js', new Date());
             gtag('config', '${GA_TRACKING_ID}', {
               page_path: window.location.pathname,
-              send_page_view: false
+              page_location: window.location.origin + window.location.pathname
             });
           `,
         }}
       />
-      <Suspense fallback={null}>
-        <GoogleAnalyticsTracker />
-      </Suspense>
+      <GoogleAnalyticsTracker />
     </>
   );
 }

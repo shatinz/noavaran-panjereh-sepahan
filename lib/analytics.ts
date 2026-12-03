@@ -19,7 +19,7 @@ export const trackPageView = (url: string, title?: string) => {
   if (typeof window === 'undefined' || !window.gtag || !GA_TRACKING_ID) return;
   window.gtag('event', 'page_view', {
     page_title: title || document.title,
-    page_location: window.location.href,
+    page_location: window.location.origin + window.location.pathname,
     page_path: url,
   });
 };
@@ -61,10 +61,9 @@ export const trackContactFormSubmit = (serviceName?: string) => {
   });
 };
 
-export const trackPhoneCall = (phoneNumber: string) => {
+export const trackPhoneCall = () => {
   trackEvent('phone_call_click', {
     event_category: 'contact_action',
-    phone_number: phoneNumber,
   });
 };
 
