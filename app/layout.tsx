@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Vazirmatn, Lalezar, Inter } from 'next/font/google';
+import './fonts.css';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -8,27 +8,6 @@ import { ga4PageViewRelayEnabled } from '@/lib/ga4-page-view';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import { LanguageProvider } from '@/lib/i18n/context';
 import { getSettings } from '@/lib/db';
-
-const vazirmatn = Vazirmatn({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-vazir',
-  display: 'swap',
-});
-
-const lalezar = Lalezar({
-  subsets: ['arabic', 'latin'],
-  weight: ['400'],
-  variable: '--font-lalezar',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-inter',
-  display: 'swap',
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://noavaranpanjereh.com';
 
@@ -291,7 +270,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="fa" dir="rtl" className={`${vazirmatn.variable} ${lalezar.variable} ${inter.variable}`}>
+    <html lang="fa" dir="rtl">
       <head>
         <link rel="describedby" href="/llms.txt" type="text/markdown" />
         <script dangerouslySetInnerHTML={{ __html: `
